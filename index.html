@@ -1,789 +1,271 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bingyu Li — Ph.D. student at USTC. Research on open-world perception and embodied intelligence, from vision-language perception to embodied action.">
-  <title>Bingyu Li</title>
-  <style>
-:root {
-  --bg: #fff;
-  --text: #494e52;
-  --muted: #71777d;
-  --muted-2: #858b90;
-  --link: #224b8d;
-  --link-dark: #15376e;
-  --line: #edf0f2;
-  --red: #b32624;
-  --content-width: 1280px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Trebuchet MS", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
-a:hover { color: var(--link-dark); text-decoration: underline; }
-a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-button { font: inherit; }
-img { display: block; max-width: 100%; }
-p { margin: 0 0 12px; }
-strong { font-weight: 700; }
-::selection { background: #dce7fa; }
-.topnav { border-bottom: 1px solid var(--line); background: #fff; }
-.topnav-inner { width: min(calc(100% - 64px), var(--content-width)); min-height: 58px; margin: auto; display: flex; align-items: center; gap: 54px; }
-.brand { color: #717980; font-size: 15px; font-weight: 700; white-space: nowrap; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 7px 25px; }
-.nav-links a { color: #737c85; font-size: 14px; padding: 16px 0; }
-.nav-links a:hover, .nav-links a.active { color: var(--link); text-decoration: none; }
-.layout { width: min(calc(100% - 64px), var(--content-width)); margin: 28px auto 48px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 52px; align-items: start; }
-.sidebar { position: sticky; top: 28px; padding-top: 8px; }
-.sidebar-card { padding: 0; }
-.sidebar-photo { width: 176px; height: 194px; object-fit: cover; object-position: center; padding: 5px; border: 1px solid var(--line); border-radius: 50%; margin-bottom: 16px; }
-.sidebar-name { margin: 0 0 10px; color: #50565c; font-size: 22px; line-height: 1.35; }
-.sidebar-cn { display: inline; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: 0; }
-.sidebar-school { margin-bottom: 15px; font-size: 14px; }
-.sidebar-role { font-size: 14px; margin-bottom: 22px; }
-.sidebar-list { display: grid; gap: 11px; }
-.sidebar-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.55; }
-.sidebar-item > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-.sidebar-item a { color: inherit; }
-.icon { flex: 0 0 15px; padding-top: 2px; color: #454b50; }
-.icon svg { display: block; width: 15px; height: 15px; }
-.sidebar-links { display: grid; gap: 9px; margin-top: 15px; font-size: 14px; }
-.sidebar-links a { color: var(--text); }
-.sidebar-links a::before { display: inline-block; width: 15px; margin-right: 8px; color: #727980; content: "↗"; font-weight: 700; }
-.content { min-width: 0; }
-.section-card { margin: 0 0 30px; padding: 0; scroll-margin-top: 24px; }
-.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 13px; margin: 0 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line); color: #51575c; font-size: 22px; line-height: 1.35; font-weight: 700; }
-#about > .section-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#about .about-intro { margin: 0 0 20px; }
-#about .about-intro a, .news-list a, .edu-school a { text-decoration: underline; }
-.research-heading { font-size: 22px; color: #51575c; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin: 0 0 10px; }
-.research-topics { margin: 0; padding-left: 28px; font-weight: 700; }
-.research-topics li { padding: 3px 0; }
-.news-list { margin: 0; padding-left: 25px; }
-.news-list li { padding-left: 0; margin-bottom: 8px; }
-.news-list li > div { display: inline; }
-.news-date { margin-right: 6px; font-style: italic; white-space: nowrap; }
-.news-date::after { content: ":"; }
-.oral { color: var(--red); font-weight: 700; }
-.education-list, .experience-list { display: grid; gap: 18px; }
-.education-item, .experience-item { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
-.edu-logo-wrap, .experience-logo-wrap { grid-row: span 2; width: 50px; height: 54px; display: flex; align-items: center; justify-content: center; }
-.edu-logo { max-width: 46px; max-height: 48px; width: auto; height: auto; object-fit: contain; }
-.edu-main { min-width: 0; }
-.edu-school { margin: 0 0 2px; font-size: 15px; font-weight: 700; }
-.edu-university, .edu-note { margin: 0 0 3px; font-size: 14px; }
-.edu-note { color: var(--muted); }
-.edu-period { grid-column: 3; grid-row: 1 / span 2; padding-top: 2px; font-size: 13px; white-space: nowrap; color: var(--muted); }
-.pub-note { font-size: 12px; font-weight: 400; color: var(--muted); }
-.publication-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 2px; padding: 0 0 15px; border-bottom: 1px solid var(--line); }
-.publication-tab { padding: 9px 16px; border: 1px solid #c4cedd; border-radius: 4px; background: #fff; color: var(--link); font-size: 14px; font-weight: 700; line-height: 1.5; cursor: pointer; transition: background .15s, color .15s; }
-.publication-tab:hover { background: #f0f4fa; }
-.publication-tab[aria-selected="true"] { background: var(--link); border-color: var(--link); color: #fff; }
-.publication-group[hidden] { display: none; }
-.publication { display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, .6fr); gap: 30px; align-items: center; padding: 27px 0; margin: 0; border-bottom: 1px solid var(--line); }
-.pub-image { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 135px; background: #fff; }
-.pub-image img { width: 100%; height: 180px; object-fit: contain; cursor: zoom-in; box-shadow: 2px 3px 6px #d9dce0; }
-.pub-venue-label { position: absolute; top: 8px; left: -7px; z-index: 1; max-width: calc(100% + 7px); padding: 3px 12px; background: #00369f; color: #fff; font-size: 12px; font-weight: 700; line-height: 1.5; }
-.pub-title { color: var(--link); font-size: 16px; font-weight: 700; line-height: 1.45; }
-.authors { margin: 9px 0; font-size: 14px; line-height: 1.55; }
-.authors strong { color: #353a3e; }
-.venue { margin: 6px 0; color: var(--muted); font-size: 13px; font-style: italic; }
-.badge { display: block; margin-top: 7px; padding: 0; color: var(--red); font-size: 12px; font-weight: 700; }
-.pub-links { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 9px 0 0; font-size: 14px; }
-.pub-links a { font-weight: 700; }
-.pub-links a::before { content: "["; }
-.pub-links a::after { content: "]"; }
-.zoom-button { position: absolute; right: 7px; bottom: 7px; width: 30px; height: 30px; padding: 6px; display: grid; place-items: center; border: 1px solid #d7dce1; border-radius: 3px; background: #fff; color: var(--link); opacity: 0; cursor: pointer; }
-.zoom-button svg { width: 16px; height: 16px; stroke: currentColor; }
-.pub-image:hover .zoom-button, .pub-image:focus-within .zoom-button { opacity: 1; }
-.image-lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 30px; background: rgba(0,0,0,.85); }
-.image-lightbox.open { display: flex; }
-.image-lightbox img { max-width: 1120px; max-height: 85vh; object-fit: contain; background: #fff; padding: 10px; }
-.lightbox-close { position: fixed; right: 22px; top: 16px; width: 44px; height: 44px; border: 0; background: transparent; color: #fff; font-size: 32px; cursor: pointer; }
-.honors-intro { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-.honors-groups { display: grid; gap: 22px; }
-.honors-group-heading { margin-bottom: 8px; }
-.honors-icon { display: none; }
-.honors-group-heading h3 { margin: 0 0 2px; font-size: 16px; }
-.honors-group-heading p { margin: 0; color: var(--muted); font-size: 13px; }
-.honors-list { margin: 0; padding-left: 24px; }
-.honors-list li { margin: 0 0 7px; font-size: 14px; }
-.honors-note { color: var(--muted); font-size: 13px; margin-left: 10px; }
-.plain-list { margin: 0; padding-left: 24px; }
-.plain-list li { margin-bottom: 7px; }
-.service-label { font-weight: 700; }
-.footer { color: var(--muted-2); font-size: 12px; margin-top: 36px; padding-top: 15px; border-top: 1px solid var(--line); }
-.back-top { position: fixed; right: 22px; bottom: 22px; width: 36px; height: 36px; border: 1px solid #d6dde5; border-radius: 3px; background: #fff; color: var(--link); cursor: pointer; visibility: hidden; }
-.back-top.show { visibility: visible; }
-/* Keep switching panels immediate, including papers not previously in view. */
-.reveal-ready, .reveal-ready.reveal-visible { opacity: 1; transform: none; }
-@media (max-width: 1050px) {
-  .layout { grid-template-columns: 190px minmax(0, 1fr); gap: 32px; }
-  .topnav-inner { gap: 30px; }
-  .nav-links { gap: 4px 16px; }
-  .publication { gap: 22px; }
-  .pub-image img { height: 150px; }
-  .edu-period { grid-column: 2; grid-row: auto; padding-top: 4px; }
-  .education-item, .experience-item { grid-template-columns: 48px minmax(0, 1fr); }
-}
-@media (max-width: 800px) {
-  .topnav-inner { min-height: 58px; padding: 13px 0; align-items: flex-start; flex-direction: column; gap: 10px; }
-  .nav-links { gap: 8px 18px; }
-  .nav-links a { padding: 0; font-size: 13px; }
-  .layout { grid-template-columns: 1fr; gap: 25px; margin-top: 24px; }
-  .sidebar { position: static; padding: 0 0 22px; border-bottom: 1px solid var(--line); }
-  .sidebar-card { display: flow-root; }
-  .sidebar-photo { float: left; width: 120px; height: 136px; margin: 0 24px 12px 0; }
-  .sidebar-name { margin-top: 3px; }
-  .sidebar-school { margin-bottom: 6px; }
-  .sidebar-role { margin-bottom: 10px; }
-  .sidebar-list { gap: 6px; }
-  .sidebar-links { display: flex; flex-wrap: wrap; gap: 10px 18px; clear: both; margin-top: 12px; }
-}
-@media (max-width: 540px) {
-  .topnav-inner, .layout { width: calc(100% - 36px); }
-  body { font-size: 14px; }
-  .sidebar-photo { width: 94px; height: 109px; margin-right: 17px; }
-  .sidebar-name { font-size: 20px; }
-  .sidebar-cn { font-size: 16px; }
-  .sidebar-school, .sidebar-role { font-size: 12px; }
-  .sidebar-list { clear: both; padding-top: 5px; }
-  .section-heading, .research-heading { font-size: 21px; }
-  .publication-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .publication-tab { padding: 10px 12px; text-align: left; font-size: 13px; }
-  .publication { grid-template-columns: 1fr; gap: 16px; padding: 25px 0; }
-  .pub-image { width: min(100%, 390px); margin: auto; }
-  .pub-image img { height: 190px; }
-  .pub-venue-label { left: 0; }
-  .zoom-button { opacity: 1; }
-  .image-lightbox { padding: 14px; }
-  .edu-school { font-size: 14px; }
-  .edu-university, .edu-note { font-size: 13px; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-@media print {
-  .topnav, .zoom-button, .image-lightbox, .back-top, .publication-tabs { display: none !important; }
-  .layout { display: block; width: 100%; margin: 0; }
-  .sidebar { position: static; margin-bottom: 25px; }
-  .publication-group[hidden] { display: block; }
-  .publication { break-inside: avoid; }
-}
-/* Personal visual identity: white surfaces and clean sans-serif typography. */
-:root { --bg: #ffffff; --text: #34404a; --muted: #737d85; --muted-2: #879098; --link: #246b70; --link-dark: #174b50; --line: #e6e9e7; --red: #a44b43; --content-width: 1200px; }
-body { font-family: "Trebuchet MS", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
-::selection { background: #dcecec; }
-.topnav { background: var(--bg); }
-.topnav-inner { min-height: 70px; justify-content: space-between; gap: 30px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: #24343e; font-family: "Trebuchet MS", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 21px; font-weight: 600; }
-.brand::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--link); }
-.nav-links { gap: 7px 20px; }
-.nav-links a { font-size: 13px; padding: 21px 0; }
-.nav-links a.active { box-shadow: inset 0 -2px var(--link); }
-.layout { grid-template-columns: 230px minmax(0, 1fr); gap: 48px; margin-top: 42px; }
-.sidebar { padding: 0 25px 0 0; border-right: 1px solid var(--line); }
-.sidebar-photo { width: 184px; height: 205px; padding: 0; border: 0; border-radius: 10px; margin-bottom: 21px; }
-.sidebar-name { color: #24343e; font-family: "Trebuchet MS", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 29px; line-height: 1.25; font-weight: 600; }
-.sidebar-cn { display: block; margin-top: 6px; font: 14px/1.5 "Trebuchet MS", Helvetica, "Microsoft YaHei", sans-serif; color: var(--muted); letter-spacing: 1px; }
-.sidebar-school { font-size: 13px; }
-.sidebar-role { font-size: 12px; color: var(--link); font-weight: 600; margin-bottom: 20px; }
-.sidebar-item { font-size: 12px; }
-.sidebar-links { border-top: 1px solid var(--line); padding-top: 15px; font-size: 13px; }
-.sidebar-links a { color: var(--link); }
-.sidebar-links a::before { color: var(--link); }
-.section-card { margin-bottom: 40px; }
-.section-heading { gap: 12px; color: #263640; border: 0; font-family: "Trebuchet MS", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 26px; font-weight: 600; margin-bottom: 18px; padding: 0; }
-.section-index { align-self: center; color: var(--link); font: 600 11px/1.5 "Trebuchet MS", Helvetica, sans-serif; letter-spacing: .08em; }
-#about > .section-heading { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
-#about .about-intro { margin-bottom: 22px; }
-#about .about-intro a, .news-list a, .edu-school a { text-decoration: none; }
-#about .about-intro a:hover, .news-list a:hover, .edu-school a:hover { text-decoration: underline; }
-.research-heading { font: 600 11px/1.5 "Trebuchet MS", Helvetica, sans-serif; text-transform: uppercase; letter-spacing: .15em; border: 0; padding: 0; margin: 0 0 10px; color: var(--muted); }
-.research-topics { counter-reset: topics; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.research-topics li { counter-increment: topics; position: relative; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 5px; font-size: 13px; line-height: 1.6; font-weight: 600; }
-.research-topics li::before { content: "0" counter(topics); display: block; margin-bottom: 4px; color: var(--link); font-size: 10px; letter-spacing: .08em; }
-.news-list { list-style: none; padding: 0; }
-.news-list li { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 16px; margin: 0; padding: 7px 0; }
-.news-date { padding-top: 2px; margin: 0; color: var(--muted); font-size: 12px; font-style: normal; font-variant-numeric: tabular-nums; }
-.news-date::after { content: none; }
-.news-list li > div { font-size: 14px; }
-.education-list, .experience-list { gap: 20px; }
-.edu-school { font-size: 14px; }
-.edu-university, .edu-note { font-size: 13px; }
-.edu-period { font-size: 12px; }
-.pub-note { font-family: "Trebuchet MS", Helvetica, sans-serif; font-size: 11px; }
-.publication-tabs { gap: 0 24px; margin: 0 0 3px; padding: 0; }
-.publication-tab { position: relative; padding: 12px 0 13px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
-.publication-tab:hover { background: transparent; color: var(--link); }
-.publication-tab[aria-selected="true"] { background: transparent; color: var(--link); border: 0; box-shadow: inset 0 -2px var(--link); }
-.publication { grid-template-columns: 255px minmax(0, 1fr); gap: 27px; padding: 26px 0; }
-.pub-image { min-height: 150px; background: #fff; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
-.pub-image img { height: 150px; box-shadow: none; }
-.pub-venue-label { position: static; display: table; max-width: 100%; margin-bottom: 9px; padding: 2px 7px; border-radius: 3px; background: #fff; border: 1px solid var(--line); color: #52616a; font: 600 10px/1.6 "Trebuchet MS", Helvetica, sans-serif; letter-spacing: .04em; }
-.pub-title { font-size: 15px; color: #263e4b; line-height: 1.5; }
-.pub-title:hover { color: var(--link); }
-.authors { font-size: 13px; line-height: 1.65; margin: 8px 0 5px; }
-.venue { font-size: 12px; }
-.pub-links { font-size: 12px; gap: 8px; }
-.pub-links a { padding-bottom: 1px; border-bottom: 1px solid #b5ccca; }
-.pub-links a::before, .pub-links a::after { content: none; }
-.badge { font-size: 11px; }
-.honors-group-heading h3 { font-size: 14px; }
-.honors-list li, .plain-list li { font-size: 13px; }
-.footer { margin-top: 25px; }
-@media (max-width: 1050px) {
-  .layout { grid-template-columns: 205px minmax(0, 1fr); gap: 30px; }
-  .sidebar { padding-right: 18px; }
-  .sidebar-photo { width: 174px; height: 194px; }
-  .nav-links { gap: 6px 15px; }
-  .publication { grid-template-columns: 210px minmax(0, 1fr); gap: 22px; }
-  .pub-image img { height: 140px; }
-}
-@media (max-width: 800px) {
-  .topnav-inner { padding: 15px 0; gap: 12px; align-items: flex-start; }
-  .nav-links a { padding: 0 0 5px; font-size: 12px; }
-  .layout { grid-template-columns: 1fr; margin-top: 28px; gap: 28px; }
-  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 22px; }
-  .sidebar-photo { width: 135px; height: 151px; margin: 0 24px 14px 0; }
-  .sidebar-name { font-size: 27px; }
-  .sidebar-cn { display: inline; margin-left: 7px; font-size: 13px; }
-  .sidebar-role { margin-bottom: 10px; }
-  .sidebar-links { border: 0; padding-top: 0; }
-}
-@media (max-width: 540px) {
-  .sidebar-photo { width: 102px; height: 118px; margin-right: 17px; }
-  .sidebar-name { font-size: 25px; }
-  .sidebar-cn { display: block; margin-left: 0; margin-top: 5px; }
-  .sidebar-school { margin-top: 12px; }
-  .section-card { margin-bottom: 32px; }
-  .section-heading { font-size: 25px; }
-  .research-topics { grid-template-columns: 1fr; gap: 8px; }
-  .research-topics li { padding: 11px 14px; }
-  .research-topics li::before { display: inline; margin-right: 10px; }
-  .news-list li { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; }
-  .news-list li > div { font-size: 13px; }
-  .news-date { font-size: 11px; }
-  .publication-tabs { display: flex; gap: 0; }
-  .publication-tab { width: 100%; text-align: left; padding: 11px 0; }
-  .publication-tab[aria-selected="true"] { box-shadow: inset 2px 0 var(--link); padding-left: 10px; }
-  .publication { grid-template-columns: 1fr; gap: 16px; }
-  .pub-image { width: 100%; }
-  .pub-image img { height: 175px; }
-}
-@media print { .sidebar { border: 0; } }
-  </style>
-</head>
-<body id="top">
-  <header class="topnav">
-    <div class="topnav-inner">
-      <a class="brand" href="#top">Bingyu Li</a>
-      <nav class="nav-links">
-        <a href="#about">About Me</a>
-        <a href="#news">News</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        
-        <a href="#publications">Publications</a>
-        <a href="#honors">Honors & Awards</a>
-        <a href="#service">Service</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="layout">
-    <aside class="sidebar">
-      <div class="sidebar-card">
-        <img class="sidebar-photo" src="images/me1.png" alt="Bingyu Li" onerror="this.style.visibility='hidden'">
-        <h1 class="sidebar-name">Bingyu Li <span class="sidebar-cn">（李炳煜）</span></h1>
-        <p class="sidebar-school">University of Science and Technology of China</p>
-        <p class="sidebar-role">Ph.D. Student, USTC</p>
-
-        <div class="sidebar-list">
-          <div class="sidebar-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span>Hefei, China</span></div>
-          <div class="sidebar-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><span><a href="mailto:libingyu0205@mail.ustc.edu.cn">libingyu0205@mail.ustc.edu.cn</a></span></div>
-          <div class="sidebar-item"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/></svg></span><span><a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Prof. Xuelong Li</a></span></div>
-        </div>
-
-        <div class="sidebar-links">
-          <a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a href="https://github.com/LiBingyu01" target="_blank" rel="noopener noreferrer">Github</a>
-          <a href="https://huggingface.co/kkk2026" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-        </div>
-      </div>
-    </aside>
-
-    <div class="content">
-      <section class="section-card" id="about">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">01</span>About Me </h2>
-        <p class="about-intro">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Bingyu Li — Ph.D. student at USTC. Research on open-world perception and embodied intelligence, from vision-language perception to embodied action." name="description"/>
+<title>Bingyu Li | Visual Perception &amp; Embodied Intelligence</title>
+<meta content="Bingyu Li | Research" property="og:title"/><meta content="Bingyu Li — Ph.D. student at USTC. Research on open-world perception and embodied intelligence, from vision-language perception to embodied action." property="og:description"/><meta content="profile" property="og:type"/><meta content="#fbfcfe" name="theme-color"/><link href="images/me.png" rel="icon"/><link href="style.css" rel="stylesheet"/></head>
+<body id="top"><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topnav">
+<div class="topnav-inner">
+<a class="brand" href="#top"><span aria-hidden="true" class="brand-monogram">BL</span><span>Bingyu Li</span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav">
+<a href="#about">About Me</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#honors">Honors &amp; Awards</a><a href="#service">Service</a></nav>
+<button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menu</button></div>
+</header>
+<main class="page" id="main-content"><section class="hero section-card" id="about"><div class="hero-main"><div class="name-row"><h1 class="sidebar-name">Bingyu Li </h1><span class="sidebar-cn">李炳煜</span></div><h2 class="research-statement">Visual perception &amp;<br/>embodied intelligence.</h2><div class="hero-bio"><p class="about-intro">
           I am a Ph.D. student at the
-          <a href="https://en.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">University of Science and Technology of China (USTC)</a>,
+          <a href="https://en.ustc.edu.cn/" rel="noopener noreferrer" target="_blank">University of Science and Technology of China (USTC)</a>,
           supervised by
-          <a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Prof. Xuelong Li</a>.
+          <a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Prof. Xuelong Li</a>.
           My research focuses on <strong>multimodal large models for visual perception</strong>
           and <strong>embodied intelligence and world models</strong>,
           connecting visual understanding with intelligent action in complex and dynamic environments.
-        </p>
-        <h3 class="research-heading">Research Focus</h3>
-        <ul class="research-topics">
-          <li>Multimodal Large Models for Visual Perception</li>
-          <li>Embodied Intelligence &amp; World (Action) Models</li>
-        </ul>
-      </section>
+        </p></div><div class="hero-actions"><div class="sidebar-links">
+<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Google Scholar</a>
+<a href="https://github.com/LiBingyu01" rel="noopener noreferrer" target="_blank">Github</a>
+<a href="https://huggingface.co/kkk2026" rel="noopener noreferrer" target="_blank">Hugging Face</a>
+</div><a class="email-link" href="mailto:libingyu0205@mail.ustc.edu.cn">Email</a></div></div><figure class="portrait"><img alt="Bingyu Li" class="sidebar-photo" decoding="async" fetchpriority="high" height="560" src="images/optimized/me1.webp" width="545"/><figcaption><p class="sidebar-role">Ph.D. Student, USTC</p><p class="sidebar-school">University of Science and Technology of China</p></figcaption></figure><div class="research-bottom"><ul class="research-topics">
+<li>Multimodal Large Models for Visual Perception</li>
+<li>Embodied Intelligence &amp; World (Action) Models</li>
+</ul></div></section><section class="section-card publications-section" id="publications"><div class="section-top"><div><h2 class="section-heading">Selected Publications </h2><p class="pub-note">[<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Full List</a>] (* Equal contribution)</p></div><div class="publication-search" hidden=""><label for="paper-search">Search publications</label><input autocomplete="off" id="paper-search" placeholder="Title, author, venue…" type="search"/></div></div>
+<p aria-live="polite" id="search-status" role="status"></p>
+<div aria-label="Publication research directions" class="publication-tabs" role="tablist">
+<button aria-controls="pub-visual-perception" aria-label="Multimodal Large Models for Visual Perception" aria-selected="true" class="publication-tab" id="pub-tab-perception" role="tab" tabindex="0" type="button">Visual perception</button>
+<button aria-controls="pub-embodied-intelligence" aria-label="World (Action) Model" aria-selected="false" class="publication-tab" id="pub-tab-embodied" role="tab" tabindex="-1" type="button">World models</button>
+</div>
+<section aria-labelledby="pub-tab-perception" class="publication-group" id="pub-visual-perception" role="tabpanel" tabindex="0"><article class="publication"><div class="pub-image"><img alt="PanoUAV-Track Figure 1: observation settings and projection challenges" data-full="images/panouav-figure1.png" decoding="async" height="492" loading="lazy" src="images/optimized/panouav-figure1.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">arXiv 2026</span><h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild</a></h3><p class="authors"><strong>Bingyu Li</strong>, Lichang Yang, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">arXiv preprint, 2026.</p><p class="pub-links"><a href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/PanoUAV-Track/" rel="noopener noreferrer" target="_blank">Project</a> <a href="https://github.com/LiBingyu01/PanoUAV-Track" rel="noopener noreferrer" target="_blank">Code</a></p></div></article>
+<article class="publication">
+<div class="pub-image"><img alt="MTRefSeg" data-full="images/MTRefSeg.png" decoding="async" height="1000" loading="lazy" src="images/optimized/MTRefSeg.webp" width="780"/></div>
+<div class="pub-body"><span class="pub-venue-label">arXiv 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2606.00987" rel="noopener noreferrer" target="_blank">An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</a></h3>
+<p class="authors"><strong>Bingyu Li*</strong>, Da Zhang*, Tao Huo, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p>
+<p class="venue">arXiv, 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/abs/2606.00987" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/MTRefSeg/" rel="noopener noreferrer" target="_blank">Project</a> <a href="https://github.com/LiBingyu01/MTRefSeg" rel="noopener noreferrer" target="_blank">Code</a> <a href="https://huggingface.co/datasets/kkk2026/MTRefSeg-21K" rel="noopener noreferrer" target="_blank">Dataset</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="Pi-Seg" data-full="images/pi-seg-1.png" decoding="async" height="563" loading="lazy" src="images/optimized/pi-seg-1.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">arXiv 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2604.15652" rel="noopener noreferrer" target="_blank">Towards Realistic Open-Vocabulary Remote Sensing Segmentation: Benchmark and Baseline</a></h3>
+<p class="authors"><strong>Bingyu Li</strong>, T Huo, H Dong, D Zhang, Z Zhao, J Gao, X Li</p>
+<p class="venue">arXiv, 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/pdf/2604.15652" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/Pi-Seg" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="RSKT-Seg" data-full="images/rskt.png" decoding="async" height="750" loading="lazy" src="images/optimized/rskt.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">AAAI 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2509.12040" rel="noopener noreferrer" target="_blank">Exploring Efficient Open-Vocabulary Segmentation in Remote Sensing</a></h3><span class="badge">AAAI 2026 Oral · Top ~5%</span>
+<p class="authors"><strong>Bingyu Li</strong>, H Dong, D Zhang, Z Zhao, J Gao, X Li</p>
+<p class="venue">AAAI Conference on Artificial Intelligence (AAAI), 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/pdf/2509.12040" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/RSKT-Seg" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="MARIS" data-full="images/maris.png" decoding="async" height="750" loading="lazy" src="images/optimized/maris.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">CVPR 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2510.15398" rel="noopener noreferrer" target="_blank">MARIS: Marine Open-Vocabulary Instance Segmentation</a></h3>
+<p class="authors"><strong>Bingyu Li</strong>, F Wang, D Zhang, Z Zhao, J Gao, X Li</p>
+<p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/abs/2510.15398" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/MARIS" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="Earth2Ocean" data-full="images/earth2ocean.png" decoding="async" height="747" loading="lazy" src="images/optimized/earth2ocean.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">CVPR 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2511.07923" rel="noopener noreferrer" target="_blank">Exploring the Underwater World Segmentation without Extra Training</a></h3>
+<p class="authors"><strong>Bingyu Li</strong>, T Huo, D Zhang, Z Zhao, J Gao, X Li</p>
+<p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/pdf/2511.07923" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/Earth2Ocean" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="QICA" data-full="images/QICA.png" decoding="async" height="694" loading="lazy" src="images/optimized/QICA.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">CVPR 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2603.16129" rel="noopener noreferrer" target="_blank">Boosting Quantitative and Spatial Awareness for Zero-Shot Object Counting</a></h3>
+<p class="authors">D Zhang, <strong>Bingyu Li</strong>, F Wang, Z Zhao, J Gao</p>
+<p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/abs/2603.16129" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/zhangda1018/QICA" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="StitchFusion" data-full="images/stitchfusion.png" decoding="async" height="750" loading="lazy" src="images/optimized/stitchfusion.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">ACM MM 2025</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2408.01343" rel="noopener noreferrer" target="_blank">StitchFusion: Weaving Any Visual Modalities to Enhance Multimodal Semantic Segmentation</a></h3><span class="badge">Oral</span>
+<p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
+<p class="venue">ACM International Conference on Multimedia (ACM MM), 2025.</p>
+<p class="pub-links"><a href="https://arxiv.org/pdf/2408.01343" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/StitchFusion" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
+<article class="publication">
+<div class="pub-image"><img alt="U3M" data-full="images/u3m.png" decoding="async" height="750" loading="lazy" src="images/optimized/u3m.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">Pattern Recognition 2025</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325004613" rel="noopener noreferrer" target="_blank">U3M: Unbiased Multiscale Modal Fusion Model for Multimodal Semantic Segmentation</a></h3>
+<p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
+<p class="venue">Pattern Recognition, 2025.</p>
+<p class="pub-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325004613" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/U3M" rel="noopener noreferrer" target="_blank">Code</a></p>
+</div>
+</article>
 
-
-      <section class="section-card" id="news">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">02</span>News </h2>
-        <ul class="news-list">
-        <li><time class="news-date">07/2026</time><div>Our paper <a href="https://arxiv.org/abs/2604.14910" target="_blank" rel="noopener noreferrer">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a> is accepted by <strong>ACM MM 2026</strong>.</div></li>
-        <li><time class="news-date">06/2026</time><div>Our paper <a href="https://arxiv.org/abs/2606.00987" target="_blank" rel="noopener noreferrer">An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</a> is now available on <strong>arXiv</strong>.</div></li>
-        <li><time class="news-date">04/2026</time><div>Our paper <a href="https://arxiv.org/abs/2604.14910" target="_blank" rel="noopener noreferrer">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a> is now available on <strong>arXiv</strong>.</div></li>
-        <li><time class="news-date">04/2026</time><div>Our paper <a href="https://arxiv.org/pdf/2604.15652" target="_blank" rel="noopener noreferrer">Towards Realistic Open-Vocabulary Remote Sensing Segmentation: Benchmark and Baseline</a> is now available on <strong>arXiv</strong>.</div></li>
-        <li><time class="news-date">03/2026</time><div>Four papers are accepted by <strong>CVPR 2026</strong>, including two first-author papers.</div></li>
-        <li><time class="news-date">11/2025</time><div>Our paper <a href="https://arxiv.org/abs/2509.12040" target="_blank" rel="noopener noreferrer">Exploring Efficient Open-Vocabulary Segmentation in Remote Sensing</a> is accepted by <strong>AAAI 2026</strong> as an <span class="oral">Oral presentation (Top ~5%)</span>.</div></li>
-        <li><time class="news-date">10/2025</time><div>Awarded the <strong>National Scholarship for Graduate Students</strong>.</div></li>
-        <li><time class="news-date">04/2025</time><div><a href="https://arxiv.org/pdf/2408.01343" target="_blank" rel="noopener noreferrer">StitchFusion</a> is accepted by <strong>ACM MM 2025</strong> as an <span class="oral">Oral presentation</span>.</div></li>
-        <li><time class="news-date">09/2024</time><div>Started my Ph.D. journey at <strong>USTC</strong>.</div></li>
-      </ul>
-      </section>
-
-      <section class="section-card" id="education">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">03</span>Education </h2>
-
-        <div class="education-list">
-
-          <div class="education-item">
-            <div class="edu-logo-wrap">
-              <img class="edu-logo" src="images/logo_zkd.png" alt="USTC School of Information Science and Technology logo">
-            </div>
-            <div class="edu-main">
-              <p class="edu-school">
-                <a href="https://sist.ustc.edu.cn/main.htm" target="_blank" rel="noopener noreferrer">
+</section>
+<section aria-labelledby="pub-tab-embodied" class="publication-group" id="pub-embodied-intelligence" role="tabpanel" tabindex="0"><article class="publication"><div class="pub-image"><img alt="360UAV-ETrack benchmark tasks and 360UAV-TVLA framework overview" data-full="images/360uav-overview.webp" decoding="async" height="570" loading="lazy" src="images/optimized/360uav-overview.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">Manuscript</span><h3 class="paper-heading"><a class="pub-title" href="http://arxiv.org/abs/2611.33934" rel="noopener noreferrer" target="_blank">Towards 360° Embodied UAV Tracking Without Turning</a></h3><p class="authors"><strong>Bingyu Li</strong>, Wu Du, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">Project manuscript.</p><p class="pub-links"><a href="http://arxiv.org/abs/2611.33934" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/" rel="noopener noreferrer" target="_blank">Project</a></p></div></article>
+<article class="publication">
+<div class="pub-image"><img alt="RATS" data-full="images/RATS.png" decoding="async" height="560" loading="lazy" src="images/optimized/RATS.webp" width="1000"/></div>
+<div class="pub-body"><span class="pub-venue-label">ACM MM 2026</span>
+<h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2604.14910" rel="noopener noreferrer" target="_blank">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a></h3>
+<p class="authors">Rui Li*, <strong>Bingyu Li*</strong>, Yuanzhi Liang, Haibin Huang, Chi Zhang, Xuelong Li</p>
+<p class="venue">ACM International Conference on Multimedia (ACM MM), 2026.</p>
+<p class="pub-links"><a href="https://arxiv.org/abs/2604.14910" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://rlustc.github.io/Rats/" rel="noopener noreferrer" target="_blank">Project</a></p>
+</div>
+</article>
+</section>
+<button class="show-publications" hidden="" type="button">Show all publications</button></section><section class="section-card news-section" id="news">
+<h2 class="section-heading">News </h2>
+<ul class="news-list"><li><time class="news-date" datetime="2026-11">11/2026</time><div>Added the <a href="https://libingyu01.github.io/PanoUAV-Track/" rel="noopener noreferrer" target="_blank">PanoUAV-Track</a> project to my homepage.</div></li><li><time class="news-date" datetime="2026-11">11/2026</time><div>Added the <a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/" rel="noopener noreferrer" target="_blank">360UAV-ETrack / 360UAV-TVLA</a> project to my homepage.</div></li>
+<li><time class="news-date" datetime="2026-07">07/2026</time><div>Our paper <a href="https://arxiv.org/abs/2604.14910" rel="noopener noreferrer" target="_blank">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a> is accepted by <strong>ACM MM 2026</strong>.</div></li>
+<li><time class="news-date" datetime="2026-06">06/2026</time><div>Our paper <a href="https://arxiv.org/abs/2606.00987" rel="noopener noreferrer" target="_blank">An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</a> is now available on <strong>arXiv</strong>.</div></li>
+<li><time class="news-date" datetime="2026-04">04/2026</time><div>Our paper <a href="https://arxiv.org/abs/2604.14910" rel="noopener noreferrer" target="_blank">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a> is now available on <strong>arXiv</strong>.</div></li>
+</ul><details class="news-archive"><summary>Earlier updates</summary><ul class="news-list"><li><time class="news-date" datetime="2026-04">04/2026</time><div>Our paper <a href="https://arxiv.org/pdf/2604.15652" rel="noopener noreferrer" target="_blank">Towards Realistic Open-Vocabulary Remote Sensing Segmentation: Benchmark and Baseline</a> is now available on <strong>arXiv</strong>.</div></li><li><time class="news-date" datetime="2026-03">03/2026</time><div>Four papers are accepted by <strong>CVPR 2026</strong>, including two first-author papers.</div></li><li><time class="news-date" datetime="2025-11">11/2025</time><div>Our paper <a href="https://arxiv.org/abs/2509.12040" rel="noopener noreferrer" target="_blank">Exploring Efficient Open-Vocabulary Segmentation in Remote Sensing</a> is accepted by <strong>AAAI 2026</strong> as an <span class="oral">Oral presentation (Top ~5%)</span>.</div></li><li><time class="news-date" datetime="2025-10">10/2025</time><div>Awarded the <strong>National Scholarship for Graduate Students</strong>.</div></li><li><time class="news-date" datetime="2025-04">04/2025</time><div><a href="https://arxiv.org/pdf/2408.01343" rel="noopener noreferrer" target="_blank">StitchFusion</a> is accepted by <strong>ACM MM 2025</strong> as an <span class="oral">Oral presentation</span>.</div></li><li><time class="news-date" datetime="2024-09">09/2024</time><div>Started my Ph.D. journey at <strong>USTC</strong>.</div></li></ul></details>
+</section><div class="background-grid"><section class="section-card" id="education">
+<h2 class="section-heading">Education </h2>
+<div class="education-list">
+<div class="education-item">
+<div class="edu-logo-wrap">
+<img alt="USTC School of Information Science and Technology logo" class="edu-logo" decoding="async" height="120" loading="lazy" src="images/optimized/logo_zkd.webp" width="120"/>
+</div>
+<div class="edu-main">
+<p class="edu-school">
+<a href="https://sist.ustc.edu.cn/main.htm" rel="noopener noreferrer" target="_blank">
                   School of Information Science and Technology
                 </a>
-              </p>
-              <p class="edu-university">University of Science and Technology of China (USTC)</p>
-              <p class="edu-note">Ph.D. student.</p>
-            </div>
-            <div class="edu-period">Sep. 2024 – Present</div>
-          </div>
-
-          <div class="education-item">
-            <div class="edu-logo-wrap">
-              <img class="edu-logo" src="images/logo_cug.png" alt="CUG School of Automation logo">
-            </div>
-            <div class="edu-main">
-              <p class="edu-school">
-                <a href="https://au.cug.edu.cn/index.htm" target="_blank" rel="noopener noreferrer">
+</p>
+<p class="edu-university">University of Science and Technology of China (USTC)</p>
+<p class="edu-note">Ph.D. student.</p>
+</div>
+<div class="edu-period">Sep. 2024 – Present</div>
+</div>
+<div class="education-item">
+<div class="edu-logo-wrap">
+<img alt="CUG School of Automation logo" class="edu-logo" decoding="async" height="120" loading="lazy" src="images/optimized/logo_cug.webp" width="120"/>
+</div>
+<div class="edu-main">
+<p class="edu-school">
+<a href="https://au.cug.edu.cn/index.htm" rel="noopener noreferrer" target="_blank">
                   School of Artificial Intelligence and Automation
                 </a>
-              </p>
-              <p class="edu-university">China University of Geosciences (Wuhan)</p>
-              <p class="edu-note">
+</p>
+<p class="edu-university">China University of Geosciences (Wuhan)</p>
+<p class="edu-note">
                 Undergraduate study in Automation.
                 Selected for the
-                <a href="https://bksy.cug.edu.cn/xs1/tzgg2/lsgjh.htm" target="_blank" rel="noopener noreferrer">
+                <a href="https://bksy.cug.edu.cn/xs1/tzgg2/lsgjh.htm" rel="noopener noreferrer" target="_blank">
                   Li Siguang Program (李四光计划)
                 </a>
                 in 2021.
               </p>
-            </div>
-            <div class="edu-period">2021 – Jun. 2024</div>
-          </div>
-
-          <div class="education-item">
-            <div class="edu-logo-wrap">
-              <img class="edu-logo" src="images/logo_cug.png" alt="CUG School of Mechanical Engineering and Electronic Information logo">
-            </div>
-            <div class="edu-main">
-              <p class="edu-school">
-                <a href="https://jidian.cug.edu.cn/index.htm" target="_blank" rel="noopener noreferrer">
+</div>
+<div class="edu-period">2021 – Jun. 2024</div>
+</div>
+<div class="education-item">
+<div class="edu-logo-wrap">
+<img alt="CUG School of Mechanical Engineering and Electronic Information logo" class="edu-logo" decoding="async" height="120" loading="lazy" src="images/optimized/logo_cug.webp" width="120"/>
+</div>
+<div class="edu-main">
+<p class="edu-school">
+<a href="https://jidian.cug.edu.cn/index.htm" rel="noopener noreferrer" target="_blank">
                   School of Mechanical Engineering and Electronic Information
                 </a>
-              </p>
-              <p class="edu-university">China University of Geosciences (Wuhan)</p>
-              <p class="edu-note">Freshman-year undergraduate study.</p>
-            </div>
-            <div class="edu-period">Sep. 2020 – 2021</div>
-          </div>
-        </div>
-      </section>
-
-
-      <section class="section-card" id="experience">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">04</span>Experience </h2>
-
-        <div class="experience-list">
-          <div class="experience-item">
-            <div class="experience-logo-wrap">
-              <img class="edu-logo" src="images/logo_teleai.png" alt="TeleAI logo">
-            </div>
-            <div class="edu-main">
-              <p class="edu-school">
-                <a href="https://www.teleai.com.cn/product/AboutTeleAI" target="_blank" rel="noopener noreferrer">
+</p>
+<p class="edu-university">China University of Geosciences (Wuhan)</p>
+<p class="edu-note">Freshman-year undergraduate study.</p>
+</div>
+<div class="edu-period">Sep. 2020 – 2021</div>
+</div>
+</div>
+</section><div class="background-secondary"><section class="section-card" id="experience">
+<h2 class="section-heading">Experience </h2>
+<div class="experience-list">
+<div class="experience-item">
+<div class="experience-logo-wrap">
+<img alt="TeleAI logo" class="edu-logo" decoding="async" height="120" loading="lazy" src="images/optimized/logo_teleai.webp" width="120"/>
+</div>
+<div class="edu-main">
+<p class="edu-school">
+<a href="https://www.teleai.com.cn/product/AboutTeleAI" rel="noopener noreferrer" target="_blank">
                   China Telecom Artificial Intelligence Research Institute (TeleAI)
                 </a>
-              </p>
-              <p class="edu-university">Intern</p>
-            </div>
-            <div class="edu-period">Jan. 2024 – Present</div>
-          </div>
-        </div>
-      </section>
-
-
-
-      <section class="section-card" id="publications">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">05</span>Selected Publications <span class="pub-note">[<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Full List</a>] (* Equal contribution)</span></h2>
-        <div class="publication-tabs" role="tablist" aria-label="Publication research directions">
-          <button class="publication-tab" type="button" role="tab" id="pub-tab-perception" aria-controls="pub-visual-perception" aria-selected="true" tabindex="0">Multimodal Large Models for Visual Perception</button>
-          <button class="publication-tab" type="button" role="tab" id="pub-tab-embodied" aria-controls="pub-embodied-intelligence" aria-selected="false" tabindex="-1">World (Action) Model</button>
-        </div>
-        <section class="publication-group" id="pub-visual-perception" role="tabpanel" aria-labelledby="pub-tab-perception" tabindex="0">
-          <article class="publication">
-            <div class="pub-image"><img src="images/MTRefSeg.png" alt="MTRefSeg"></div>
-            <div>
-              <span class="pub-venue-label">arXiv 2026</span>
-              <a class="pub-title" href="https://arxiv.org/abs/2606.00987" target="_blank" rel="noopener noreferrer">An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</a>
-              <p class="authors"><strong>Bingyu Li*</strong>, Da Zhang*, Tao Huo, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p>
-              <p class="venue">arXiv, 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/abs/2606.00987" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://libingyu01.github.io/MTRefSeg/" target="_blank" rel="noopener noreferrer">Project</a> <a href="https://github.com/LiBingyu01/MTRefSeg" target="_blank" rel="noopener noreferrer">Code</a> <a href="https://huggingface.co/datasets/kkk2026/MTRefSeg-21K" target="_blank" rel="noopener noreferrer">Dataset</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/pi-seg-1.png" alt="Pi-Seg"></div>
-            <div>
-              <span class="pub-venue-label">arXiv 2026</span>
-              <a class="pub-title" href="https://arxiv.org/pdf/2604.15652" target="_blank" rel="noopener noreferrer">Towards Realistic Open-Vocabulary Remote Sensing Segmentation: Benchmark and Baseline</a>
-              <p class="authors"><strong>Bingyu Li</strong>, T Huo, H Dong, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">arXiv, 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/pdf/2604.15652" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/Pi-Seg" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/rskt.png" alt="RSKT-Seg"></div>
-            <div>
-              <span class="pub-venue-label">AAAI 2026</span>
-              <a class="pub-title" href="https://arxiv.org/pdf/2509.12040" target="_blank" rel="noopener noreferrer">Exploring Efficient Open-Vocabulary Segmentation in Remote Sensing</a><span class="badge">AAAI 2026 Oral · Top ~5%</span>
-              <p class="authors"><strong>Bingyu Li</strong>, H Dong, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">AAAI Conference on Artificial Intelligence (AAAI), 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/pdf/2509.12040" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/RSKT-Seg" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/maris.png" alt="MARIS"></div>
-            <div>
-              <span class="pub-venue-label">CVPR 2026</span>
-              <a class="pub-title" href="https://arxiv.org/abs/2510.15398" target="_blank" rel="noopener noreferrer">MARIS: Marine Open-Vocabulary Instance Segmentation</a>
-              <p class="authors"><strong>Bingyu Li</strong>, F Wang, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/abs/2510.15398" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/MARIS" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/earth2ocean.png" alt="Earth2Ocean"></div>
-            <div>
-              <span class="pub-venue-label">CVPR 2026</span>
-              <a class="pub-title" href="https://arxiv.org/pdf/2511.07923" target="_blank" rel="noopener noreferrer">Exploring the Underwater World Segmentation without Extra Training</a>
-              <p class="authors"><strong>Bingyu Li</strong>, T Huo, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/pdf/2511.07923" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/Earth2Ocean" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/QICA.png" alt="QICA"></div>
-            <div>
-              <span class="pub-venue-label">CVPR 2026</span>
-              <a class="pub-title" href="https://arxiv.org/abs/2603.16129" target="_blank" rel="noopener noreferrer">Boosting Quantitative and Spatial Awareness for Zero-Shot Object Counting</a>
-              <p class="authors">D Zhang, <strong>Bingyu Li</strong>, F Wang, Z Zhao, J Gao</p>
-              <p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/abs/2603.16129" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/zhangda1018/QICA" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/stitchfusion.png" alt="StitchFusion"></div>
-            <div>
-              <span class="pub-venue-label">ACM MM 2025</span>
-              <a class="pub-title" href="https://arxiv.org/pdf/2408.01343" target="_blank" rel="noopener noreferrer">StitchFusion: Weaving Any Visual Modalities to Enhance Multimodal Semantic Segmentation</a><span class="badge">Oral</span>
-              <p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">ACM International Conference on Multimedia (ACM MM), 2025.</p>
-              <p class="pub-links"><a href="https://arxiv.org/pdf/2408.01343" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/StitchFusion" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/u3m.png" alt="U3M"></div>
-            <div>
-              <span class="pub-venue-label">Pattern Recognition 2025</span>
-              <a class="pub-title" href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325004613" target="_blank" rel="noopener noreferrer">U3M: Unbiased Multiscale Modal Fusion Model for Multimodal Semantic Segmentation</a>
-              <p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">Pattern Recognition, 2025.</p>
-              <p class="pub-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325004613" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/U3M" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-
-          <article class="publication">
-            <div class="pub-image"><img src="images/fgaseg.png" alt="FGAseg"></div>
-            <div>
-              <span class="pub-venue-label">arXiv 2025</span>
-              <a class="pub-title" href="https://arxiv.org/abs/2501.00877" target="_blank" rel="noopener noreferrer">FGAseg: Fine-Grained Pixel-Text Alignment for Open-Vocabulary Semantic Segmentation</a>
-              <p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
-              <p class="venue">arXiv, 2025.</p>
-              <p class="pub-links"><a href="https://arxiv.org/abs/2501.00877" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://github.com/LiBingyu01/FGA-seg" target="_blank" rel="noopener noreferrer">Code</a></p>
-            </div>
-          </article>
-        </section>
-
-        <section class="publication-group" id="pub-embodied-intelligence" role="tabpanel" aria-labelledby="pub-tab-embodied" tabindex="0" hidden>
-          <article class="publication">
-            <div class="pub-image"><img src="images/RATS.png" alt="RATS"></div>
-            <div>
-              <span class="pub-venue-label">ACM MM 2026</span>
-              <a class="pub-title" href="https://arxiv.org/abs/2604.14910" target="_blank" rel="noopener noreferrer">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a>
-              <p class="authors">Rui Li*, <strong>Bingyu Li*</strong>, Yuanzhi Liang, Haibin Huang, Chi Zhang, Xuelong Li</p>
-              <p class="venue">ACM International Conference on Multimedia (ACM MM), 2026.</p>
-              <p class="pub-links"><a href="https://arxiv.org/abs/2604.14910" target="_blank" rel="noopener noreferrer">Paper</a> <a href="https://rlustc.github.io/Rats/" target="_blank" rel="noopener noreferrer">Project</a></p>
-            </div>
-          </article>
-        </section>
-      </section>
-
-      <section class="section-card" id="honors">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">06</span>Honors and Awards </h2>
-        <p class="honors-intro">Selected academic honors, scholarships, and competition awards.</p>
-
-        <div class="honors-groups">
-          <div class="honors-group">
-            <div class="honors-group-heading">
-              <span class="honors-icon" aria-hidden="true">01</span>
-              <div>
-                <h3>Graduate Honors</h3>
-                <p>University of Science and Technology of China</p>
-              </div>
-            </div>
-            <ul class="honors-list">
-              <li><span class="honors-name">First-Class Scholarship 2026, USTC</span></li>
-              <li><span class="honors-name">Global Digital Scholarship — Excellence Award（环球数码奖学金优秀奖）, USTC</span><span class="honors-note">2026</span></li>
-              <li><span class="honors-name">AAAI 2026 Oral Presentation</span><span class="honors-note">Top ~5%</span></li>
-              <li><span class="honors-name">National Scholarship for Graduate Students</span><span class="honors-note">2025</span></li>
-              <li><span class="honors-name">First-Class Scholarship 2025, USTC</span></li>
-              <li><span class="honors-name">ACM MM 2025 Oral Presentation</span></li>
-            </ul>
-          </div>
-
-          <div class="honors-group">
-            <div class="honors-group-heading">
-              <span class="honors-icon" aria-hidden="true">02</span>
-              <div>
-                <h3>Undergraduate Honors</h3>
-                <p>China University of Geosciences (Wuhan)</p>
-              </div>
-            </div>
-            <ul class="honors-list">
-              <li><span class="honors-name">National Encouragement Scholarship</span><span class="honors-note">2023, 2022</span></li>
-              <li><span class="honors-name">National Scholarship (Undergraduate)</span><span class="honors-note">2021</span></li>
-              <li><span class="honors-name">Outstanding Student Role Model</span><span class="honors-note">University-level · Three times</span></li>
-              <li><span class="honors-name">Outstanding Student Leader</span><span class="honors-note">University-level</span></li>
-              <li><span class="honors-name">Outstanding Communist Youth League Cadre</span></li>
-              <li><span class="honors-name">Selected for the Li Siguang Program (李四光计划)</span><span class="honors-note">2021</span></li>
-            </ul>
-          </div>
-
-          <div class="honors-group">
-            <div class="honors-group-heading">
-              <span class="honors-icon" aria-hidden="true">03</span>
-              <div>
-                <h3>Undergraduate Competition Awards</h3>
-                <p>Mathematical modeling and engineering competitions</p>
-              </div>
-            </div>
-            <ul class="honors-list">
-              <li><span class="honors-name">Mathematical Contest in Modeling (MCM)</span><span class="honors-note">Finalist</span></li>
-              <li><span class="honors-name">Huazhong Cup Mathematical Modeling Competition</span><span class="honors-note">Special Prize · 1st in problem category</span></li>
-              <li><span class="honors-name">China Undergraduate Mathematical Contest in Modeling</span><span class="honors-note">Hubei Provincial First Prize</span></li>
-              <li><span class="honors-name">14th National Advanced Mapping Technology and Product Information Modeling Innovation Competition</span><span class="honors-note">National Third Prize</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-card" id="service">
-        <h2 class="section-heading"><span class="section-index" aria-hidden="true">07</span>Academic Service </h2>
-        <p class="section-gap"><span class="service-label">Journal Reviewer:</span> IEEE TPAMI, IEEE TNNLS, IEEE TGRS, Pattern Recognition, and related journals.</p>
-      <p><span class="service-label">Conference Reviewer:</span> CVPR, NeurIPS, ICLR, and other major conferences.</p>
-      </section>
-
-      <div class="footer">© 2026 Bingyu Li. Last updated September 2026.</div>
-    </div>
-  </main>
-
-  <div class="image-lightbox" id="imageLightbox" aria-hidden="true" aria-modal="true" role="dialog" aria-label="Publication image preview">
-    <button class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
-    <img id="lightboxImage" src="" alt="Enlarged publication preview">
-  </div>
-
-  <script>
-    (() => {
-      const publicationSection = document.getElementById('publications');
-      const tabs = [...publicationSection.querySelectorAll('[role="tab"]')];
-      const panels = [...publicationSection.querySelectorAll('[role="tabpanel"]')];
-
-      const selectTab = (tab) => {
-        tabs.forEach(item => {
-          const selected = item === tab;
-          item.setAttribute('aria-selected', String(selected));
-          item.tabIndex = selected ? 0 : -1;
-        });
-        panels.forEach(panel => {
-          panel.hidden = panel.id !== tab.getAttribute('aria-controls');
-        });
-      };
-
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectTab(tab));
-        tab.addEventListener('keydown', event => {
-          let nextIndex;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-          else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === 'Home') nextIndex = 0;
-          else if (event.key === 'End') nextIndex = tabs.length - 1;
-          else return;
-          event.preventDefault();
-          selectTab(tabs[nextIndex]);
-          tabs[nextIndex].focus();
-        });
-      });
-      selectTab(tabs.find(tab => tab.getAttribute('aria-selected') === 'true') || tabs[0]);
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const lightbox = document.getElementById('imageLightbox');
-      const lightboxImage = document.getElementById('lightboxImage');
-      const closeButton = lightbox.querySelector('.lightbox-close');
-
-      let previousFocus = null;
-      const openLightbox = (img) => {
-        previousFocus = document.activeElement;
-        document.querySelector("main").inert = true;
-        document.querySelector("header").inert = true;
-        lightboxImage.src = img.currentSrc || img.src;
-        lightboxImage.alt = img.alt ? `${img.alt} enlarged preview` : 'Enlarged publication preview';
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        closeButton.focus();
-      };
-
-      const closeLightbox = () => {
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        lightboxImage.removeAttribute('src');
-        document.querySelector('main').inert = false;
-        document.querySelector('header').inert = false;
-        previousFocus?.focus();
-      };
-
-      document.querySelectorAll('.pub-image').forEach((wrap) => {
-        const img = wrap.querySelector('img');
-        if (!img) return;
-
-        img.setAttribute('title', 'Click to enlarge');
-        img.setAttribute('tabindex', '0');
-        img.setAttribute('role', 'button');
-        img.setAttribute('aria-label', `Enlarge ${img.alt || 'publication image'}`);
-
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'zoom-button';
-        button.setAttribute('aria-label', `Enlarge ${img.alt || 'publication image'}`);
-        button.setAttribute('title', 'Enlarge image');
-        button.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" stroke-width="1.8"></circle>
-            <path d="M16 16l4.2 4.2" stroke-width="1.8" stroke-linecap="round"></path>
-            <path d="M11 8v6M8 11h6" stroke-width="1.6" stroke-linecap="round"></path>
-          </svg>`;
-
-        button.addEventListener('click', (event) => {
-          event.stopPropagation();
-          openLightbox(img);
-        });
-        img.addEventListener('click', () => openLightbox(img));
-        img.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openLightbox(img);
-          }
-        });
-
-        wrap.appendChild(button);
-      });
-
-      closeButton.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', (event) => {
-        if (lightbox.classList.contains('open')) {
-          if (event.key === 'Escape') closeLightbox();
-          if (event.key === 'Tab') { event.preventDefault(); closeButton.focus(); }
-        }
-      });
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const sections = [...document.querySelectorAll('main .section-card[id]')];
-      const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-
-      const updateActiveNav = () => {
-        const offset = window.scrollY + 150;
-        let current = sections[0]?.id || '';
-        sections.forEach(section => { if (section.offsetTop <= offset) current = section.id; });
-        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
-      };
-
-      const revealTargets = document.querySelectorAll('.section-card, .publication, .education-item, .experience-item');
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        revealTargets.forEach(el => el.classList.add('reveal-ready'));
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
-        revealTargets.forEach(el => observer.observe(el));
-      }
-
-      const backTop = document.createElement('button');
-      backTop.className = 'back-top';
-      backTop.type = 'button';
-      backTop.setAttribute('aria-label', 'Back to top');
-      backTop.innerHTML = '&#8593;';
-      document.body.appendChild(backTop);
-      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-      const onScroll = () => {
-        updateActiveNav();
-        backTop.classList.toggle('show', window.scrollY > 520);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', updateActiveNav);
-      onScroll();
-    })();
-  </script>
-
-</body>
+</p>
+<p class="edu-university">Intern</p>
+</div>
+<div class="edu-period">Jan. 2024 – Present</div>
+</div>
+</div>
+</section><section class="section-card" id="service">
+<h2 class="section-heading">Academic Service </h2>
+<p class="section-gap"><span class="service-label">Journal Reviewer:</span> IEEE TPAMI, IEEE TNNLS, IEEE TGRS, Pattern Recognition, and related journals.</p>
+<p><span class="service-label">Conference Reviewer:</span> CVPR, NeurIPS, ICLR, and other major conferences.</p>
+</section></div></div><section class="section-card" id="honors">
+<h2 class="section-heading">Honors and Awards </h2>
+<p class="honors-intro">Selected academic honors, scholarships, and competition awards.</p>
+<div class="honors-groups">
+<div class="honors-group">
+<div class="honors-group-heading">
+<div>
+<h3>Graduate Honors</h3>
+<p>University of Science and Technology of China</p>
+</div>
+</div>
+<ul class="honors-list">
+<li><span class="honors-name">First-Class Scholarship 2026, USTC</span></li>
+<li><span class="honors-name">Global Digital Scholarship — Excellence Award（环球数码奖学金优秀奖）, USTC</span><span class="honors-note">2026</span></li>
+<li><span class="honors-name">AAAI 2026 Oral Presentation</span><span class="honors-note">Top ~5%</span></li>
+<li><span class="honors-name">National Scholarship for Graduate Students</span><span class="honors-note">2025</span></li>
+<li><span class="honors-name">First-Class Scholarship 2025, USTC</span></li>
+<li><span class="honors-name">ACM MM 2025 Oral Presentation</span></li>
+</ul>
+</div>
+<div class="honors-group">
+<div class="honors-group-heading">
+<div>
+<h3>Undergraduate Honors</h3>
+<p>China University of Geosciences (Wuhan)</p>
+</div>
+</div>
+<ul class="honors-list">
+<li><span class="honors-name">National Encouragement Scholarship</span><span class="honors-note">2023, 2022</span></li>
+<li><span class="honors-name">National Scholarship (Undergraduate)</span><span class="honors-note">2021</span></li>
+<li><span class="honors-name">Outstanding Student Role Model</span><span class="honors-note">University-level · Three times</span></li>
+<li><span class="honors-name">Outstanding Student Leader</span><span class="honors-note">University-level</span></li>
+<li><span class="honors-name">Outstanding Communist Youth League Cadre</span></li>
+<li><span class="honors-name">Selected for the Li Siguang Program (李四光计划)</span><span class="honors-note">2021</span></li>
+</ul>
+</div>
+<div class="honors-group">
+<div class="honors-group-heading">
+<div>
+<h3>Undergraduate Competition Awards</h3>
+<p>Mathematical modeling and engineering competitions</p>
+</div>
+</div>
+<ul class="honors-list">
+<li><span class="honors-name">Mathematical Contest in Modeling (MCM)</span><span class="honors-note">Finalist</span></li>
+<li><span class="honors-name">Huazhong Cup Mathematical Modeling Competition</span><span class="honors-note">Special Prize · 1st in problem category</span></li>
+<li><span class="honors-name">China Undergraduate Mathematical Contest in Modeling</span><span class="honors-note">Hubei Provincial First Prize</span></li>
+<li><span class="honors-name">14th National Advanced Mapping Technology and Product Information Modeling Innovation Competition</span><span class="honors-note">National Third Prize</span></li>
+</ul>
+</div>
+</div>
+</section><section class="contact-section" id="contact"><div><h2>Let’s talk research.</h2><a class="contact-email" href="mailto:libingyu0205@mail.ustc.edu.cn">libingyu0205@mail.ustc.edu.cn</a></div><div class="contact-info"><div class="sidebar-list">
+<div class="sidebar-item"><span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span><span>Hefei, China</span></div>
+<div class="sidebar-item"><span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 6 9 7 9-7"></path></svg></span><span><a href="mailto:libingyu0205@mail.ustc.edu.cn">libingyu0205@mail.ustc.edu.cn</a></span></div>
+<div class="sidebar-item"><span class="icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"></path></svg></span><span><a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Prof. Xuelong Li</a></span></div>
+</div></div></section><div class="footer">© 2026 Bingyu Li. Last updated November 2026.</div></main>
+<div aria-hidden="true" aria-label="Publication image preview" aria-modal="true" class="image-lightbox" id="imageLightbox" role="dialog">
+<button aria-label="Close preview" class="lightbox-close" type="button">×</button>
+<img alt="Enlarged publication preview" id="lightboxImage" src="images/optimized/MTRefSeg.webp"/>
+</div>
+<script defer="True" src="app.js"></script></body>
 </html>
