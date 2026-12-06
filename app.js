@@ -47,17 +47,46 @@
   more.addEventListener('click',()=>{expanded=!expanded;filter();});input.addEventListener('input',filter);select(tabs[0]);
 
   const lightbox=document.querySelector('#imageLightbox');
-  const lightboxImage=document.querySelector('#lightboxImage');
   const closeButton=document.querySelector('.lightbox-close');
   const background=[document.querySelector('main'),document.querySelector('header'),document.querySelector('.skip-link')];
-  let previous=null;
-  function open(img){previous=document.activeElement;lightboxImage.src=img.dataset.full||img.src;lightboxImage.alt=img.alt+' enlarged preview';background.forEach(el=>el.inert=true);lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeButton.focus();}
-  function close(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');background.forEach(el=>el.inert=false);document.body.style.overflow='';lightboxImage.src='images/optimized/MTRefSeg.webp';previous?.focus();}
+  let trigger = null;
+  function open(img, button) {
+    if (trigger) return;
+    trigger = button;
+    const preview = new Image();
+    preview.alt = img.alt;
+    preview.src = img.currentSrc || img.src;
+    lightbox.append(preview);
+    if (img.dataset.full) {
+      const original = new Image();
+      original.alt = img.alt;
+      // A late load can only replace the thumbnail from this opening.
+      original.onload = () => preview.replaceWith(original);
+      original.src = img.dataset.full;
+    }
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    closeButton.focus({ preventScroll: true });
+    background.forEach(el => { el.inert = true; });
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    background.forEach(el => { el.inert = false; });
+    document.body.style.overflow = '';
+    trigger?.focus({ preventScroll: true });
+    trigger = null;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.querySelector('img')?.remove();
+  }
   document.querySelectorAll('.pub-image').forEach(wrap=>{
     const img=wrap.querySelector('img');
     const button=document.createElement('button');button.type='button';button.className='zoom-button';button.setAttribute('aria-label',`Enlarge ${img.alt}`);
     button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
-    button.addEventListener('click',()=>open(img));img.addEventListener('click',()=>open(img));wrap.append(button);
+    const showFigure = () => open(img, button);
+    button.addEventListener('click', showFigure);
+    img.addEventListener('click', showFigure);
+    wrap.append(button);
   });
   closeButton.addEventListener('click',close);lightbox.addEventListener('click',e=>{if(e.target===lightbox)close();});
   document.addEventListener('keydown',e=>{if(lightbox.classList.contains('open')){if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();closeButton.focus();}}});

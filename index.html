@@ -97,30 +97,55 @@
 <a href="#about">About Me</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#honors">Honors &amp; Awards</a><a href="#service">Service</a></nav>
 <button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menu</button></div>
 </header>
-<main class="page" id="main-content"><section class="hero section-card" id="about"><div class="hero-main"><div class="name-row"><h1 class="sidebar-name">Bingyu Li </h1><span class="sidebar-cn">李炳煜</span></div><h2 class="research-statement">Visual perception &amp;<br/>embodied intelligence.</h2><div class="hero-bio"><p class="about-intro">
+<main class="page" id="main-content"><section class="hero section-card" id="about"><div class="profile-identity"><div class="name-row"><h1 class="sidebar-name">Bingyu Li</h1><span class="sidebar-cn" lang="zh">李炳煜</span></div>
+<dl class="profile-accounts">
+  <dt title="微信 / WeChat">
+    <svg class="wechat-mark" viewBox="0 0 36 28" role="img" aria-label="微信 / WeChat">
+      <path fill="#07a653" d="M14 1C6.8 1 1 5.5 1 11.3c0 3.4 2.1 6.5 5.7 8.4L5.5 24l5-2.6c1.2.3 2.4.5 3.5.5 7.2 0 13-4.6 13-10.6S21.2 1 14 1Z"/>
+      <g fill="white"><circle cx="9.4" cy="8.2" r="1.35"/><circle cx="18.5" cy="8.2" r="1.35"/></g>
+      <path fill="#07a653" stroke="var(--paper)" stroke-width="1.3" d="M24.2 9.5c-5.8 0-10.4 3.7-10.4 8.3s4.6 8.3 10.4 8.3c1.1 0 2.2-.1 3.2-.4l4.3 2-1-3.4c2.4-1.5 3.9-3.9 3.9-6.5 0-4.6-4.6-8.3-10.4-8.3Z"/>
+      <g fill="white"><circle cx="20.5" cy="15.2" r="1"/><circle cx="27.6" cy="15.2" r="1"/></g>
+    </svg>
+  </dt><dd>L332024666</dd>
+  <dt title="小红书 / Xiaohongshu"><span class="xiaohongshu-mark" lang="zh">小红书</span></dt><dd>9598261748</dd>
+</dl>
+</div><div class="hero-main"><div class="hero-bio"><p class="about-intro">
           I am a Ph.D. student at the
           <a href="https://en.ustc.edu.cn/" rel="noopener noreferrer" target="_blank">University of Science and Technology of China (USTC)</a>,
           supervised by
           <a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Prof. Xuelong Li</a>.
-          My research focuses on <strong>multimodal large models for visual perception</strong>
-          and <strong>embodied intelligence and world models</strong>,
-          connecting visual understanding with intelligent action in complex and dynamic environments.
-        </p></div><div class="hero-actions"><div class="sidebar-links">
+          My research bridges <strong>open-world multimodal perception</strong> and <strong>lightweight embodied policies</strong>.
+          Through new tasks and <a href="https://github.com/LiBingyu01" target="_blank" rel="noopener noreferrer">open-source</a> benchmarks, I study how sensor fusion and open-vocabulary parsing support spatiotemporal grounding for real-time action planning and world modeling.
+        </p>
+        <section class="research-approach">
+        <h2>Multimodal Large Models for Visual Perception</h2>
+        <p class="about-intro">
+          I study visual perception at three levels.
+          At the modality level, I fuse complementary sensor inputs into shared representations (<strong><a href="https://github.com/LiBingyu01/StitchFusion" target="_blank" rel="noopener noreferrer" title="StitchFusion">StitchFusion</a></strong>).
+          At the category level, I adapt vision-language models for open-vocabulary segmentation in remote sensing (<strong><a href="https://github.com/LiBingyu01/RSKT-Seg" target="_blank" rel="noopener noreferrer" title="RSKT-Seg">RSKT-Seg</a></strong>, <strong><a href="https://github.com/LiBingyu01/Pi-Seg" target="_blank" rel="noopener noreferrer" title="Pi-Seg">Pi-Seg</a></strong>) and underwater imagery (<strong><a href="https://github.com/LiBingyu01/Earth2Ocean" target="_blank" rel="noopener noreferrer" title="Earth2Ocean">Earth2Ocean</a></strong>, <strong><a href="https://github.com/LiBingyu01/MARIS" target="_blank" rel="noopener noreferrer" title="MARIS">MARIS</a></strong>).
+          At the spatiotemporal instance level, I study temporal referring segmentation (<strong><a href="https://libingyu01.github.io/MTRefSeg/" target="_blank" rel="noopener noreferrer" title="MTRefSeg">MTRefSeg</a></strong>) and continuous target tracking (<strong><a href="https://libingyu01.github.io/PanoUAV-Track/" target="_blank" rel="noopener noreferrer" title="PanoUAV-Track">PanoUAV-Track</a></strong>) as a foundation for embodied policies.
+        </p>
+        </section>
+        <section class="research-approach">
+        <h2>Lightweight Embodied Policies <span>(VLA, WAM, RSI)</span></h2>
+        <p class="about-intro">
+          Building on spatiotemporal perception, I study closed-loop control and dynamics prediction.
+          At the policy level, I explore online action planning for long-horizon aerial tracking (<strong><a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/" target="_blank" rel="noopener noreferrer" title="360UAV-ETrack">360UAV-ETrack</a></strong>, <strong><a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/#method" target="_blank" rel="noopener noreferrer" title="360UAV-TVLA">360UAV-TVLA</a></strong>).
+          At the generative level, I study few-step video synthesis (<strong><a href="https://rlustc.github.io/Rats/" target="_blank" rel="noopener noreferrer" title="RATS">RATS</a></strong>) for lightweight world modeling.
+        </p>
+        </section></div><div class="hero-actions"><div class="sidebar-links">
 <a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Google Scholar</a>
 <a href="https://github.com/LiBingyu01" rel="noopener noreferrer" target="_blank">Github</a>
 <a href="https://huggingface.co/kkk2026" rel="noopener noreferrer" target="_blank">Hugging Face</a>
-</div><a class="email-link" href="mailto:libingyu0205@mail.ustc.edu.cn">Email</a></div></div><figure class="portrait"><img alt="Bingyu Li" class="sidebar-photo" decoding="async" fetchpriority="high" height="560" src="images/optimized/me1.webp" width="545"/><figcaption><p class="sidebar-role">Ph.D. Student, USTC</p><p class="sidebar-school">University of Science and Technology of China</p></figcaption></figure><div class="research-bottom"><ul class="research-topics">
-<li>Multimodal Large Models for Visual Perception</li>
-<li>Embodied Intelligence &amp; World (Action) Models</li>
-</ul></div></section><section class="section-card publications-section" id="publications"><div class="section-top"><div><h2 class="section-heading">Selected Publications </h2><p class="pub-note">[<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Full List</a>] (* Equal contribution)</p></div><div class="publication-search" hidden=""><label for="paper-search">Search publications</label><input autocomplete="off" id="paper-search" placeholder="Title, author, venue…" type="search"/></div></div>
+</div><a class="email-link" href="mailto:libingyu0205@mail.ustc.edu.cn">Email</a></div></div><figure class="portrait"><img alt="Bingyu Li" class="sidebar-photo" decoding="async" fetchpriority="high" height="560" src="images/optimized/me1.webp" width="545"/><figcaption><p class="sidebar-role">Ph.D. Student, USTC</p></figcaption></figure></section><section class="section-card publications-section" id="publications"><div class="section-top"><div><h2 class="section-heading">Selected Publications </h2><p class="pub-note">[<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Full List</a>] (* Equal contribution)</p></div><div class="publication-search" hidden=""><label for="paper-search">Search publications</label><input autocomplete="off" id="paper-search" placeholder="Title, author, venue…" type="search"/></div></div>
 <p aria-live="polite" id="search-status" role="status"></p>
 <div aria-label="Publication research directions" class="publication-tabs" role="tablist">
 <button aria-controls="pub-visual-perception" aria-label="Multimodal Large Models for Visual Perception" aria-selected="true" class="publication-tab" id="pub-tab-perception" role="tab" tabindex="0" type="button">Visual perception</button>
-<button aria-controls="pub-embodied-intelligence" aria-label="World (Action) Model" aria-selected="false" class="publication-tab" id="pub-tab-embodied" role="tab" tabindex="-1" type="button">World models</button>
+<button aria-controls="pub-embodied-intelligence" aria-selected="false" class="publication-tab" id="pub-tab-embodied" role="tab" tabindex="-1" type="button">Action generation</button>
 </div>
 <section aria-labelledby="pub-tab-perception" class="publication-group" id="pub-visual-perception" role="tabpanel" tabindex="0"><article class="publication"><div class="pub-image"><img alt="PanoUAV-Track Figure 1: observation settings and projection challenges" data-full="images/panouav-figure1.png" decoding="async" height="492" loading="lazy" src="images/optimized/panouav-figure1.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">arXiv 2026</span><h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild</a></h3><p class="authors"><strong>Bingyu Li</strong>, Lichang Yang, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">arXiv preprint, 2026.</p><p class="pub-links"><a href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/PanoUAV-Track/" rel="noopener noreferrer" target="_blank">Project</a> <a href="https://github.com/LiBingyu01/PanoUAV-Track" rel="noopener noreferrer" target="_blank">Code</a></p></div></article>
 <article class="publication">
-<div class="pub-image"><img alt="MTRefSeg" data-full="images/MTRefSeg.png" decoding="async" height="1000" loading="lazy" src="images/optimized/MTRefSeg.webp" width="780"/></div>
+<div class="pub-image"><img alt="MTRefSeg overview of multi-temporal referring segmentation" data-full="images/MTRefSeg.png" decoding="async" height="402" loading="lazy" src="images/optimized/MTRefSeg.webp" width="1200"/></div>
 <div class="pub-body"><span class="pub-venue-label">arXiv 2026</span>
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2606.00987" rel="noopener noreferrer" target="_blank">An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</a></h3>
 <p class="authors"><strong>Bingyu Li*</strong>, Da Zhang*, Tao Huo, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p>
@@ -348,7 +373,6 @@
 </div></div></section><div class="footer">© 2026 Bingyu Li. Last updated December 2026.</div></main>
 <div aria-hidden="true" aria-label="Publication image preview" aria-modal="true" class="image-lightbox" id="imageLightbox" role="dialog">
 <button aria-label="Close preview" class="lightbox-close" type="button">×</button>
-<img alt="Enlarged publication preview" id="lightboxImage" src="images/optimized/MTRefSeg.webp"/>
 </div>
 <script defer="True" src="app.js"></script></body>
 </html>
