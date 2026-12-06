@@ -46,6 +46,20 @@
   });
   more.addEventListener('click',()=>{expanded=!expanded;filter();});input.addEventListener('input',filter);select(tabs[0]);
 
+  function showLinkedPanel(hash) {
+    const tab = tabs.find(item => '#' + item.getAttribute('aria-controls') === hash);
+    if (!tab) return;
+    input.value = '';
+    select(tab);
+  }
+  document.querySelectorAll('.research-overview a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) showLinkedPanel(link.hash);
+    });
+  });
+  window.addEventListener('hashchange', () => showLinkedPanel(location.hash));
+  showLinkedPanel(location.hash);
+
   const lightbox=document.querySelector('#imageLightbox');
   const closeButton=document.querySelector('.lightbox-close');
   const background=[document.querySelector('main'),document.querySelector('header'),document.querySelector('.skip-link')];

@@ -97,59 +97,60 @@
 <a href="#about">About Me</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#honors">Honors &amp; Awards</a><a href="#service">Service</a></nav>
 <button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" hidden="" type="button">Menu</button></div>
 </header>
-<main class="page" id="main-content"><section class="hero section-card" id="about"><div class="profile-identity"><div class="name-row"><h1 class="sidebar-name">Bingyu Li</h1><span class="sidebar-cn" lang="zh">李炳煜</span></div>
+<main class="page" id="main-content"><section class="hero section-card" id="about" aria-labelledby="intro-name">
+<figure class="portrait"><img alt="Bingyu Li" class="sidebar-photo" decoding="async" fetchpriority="high" height="560" src="images/optimized/me1.webp" width="545"/><figcaption><p class="sidebar-role">Ph.D. Student, USTC</p></figcaption></figure>
+<div class="hero-main"><div class="hero-bio"><div class="about-intro bio-intro">
+          <h1 id="intro-name">My name is Bingyu Li (<span lang="zh">李炳煜</span>).</h1>
+          <p>
+          I am a Ph.D. student at the
+          <a href="https://en.ustc.edu.cn/" rel="noopener noreferrer" target="_blank">University of Science and Technology of China (USTC)</a>,
+          supervised by
+          <a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Prof. Xuelong Li</a>.
+          My doctoral research focuses on visual perception and embodied navigation.
+          </p>
+        </div>
+        <div class="research-overview">
+        <p class="about-intro">
+          <a class="direction-link" href="#pub-visual-perception">Visual perception.</a>
+          I design <strong>new tasks</strong> and <a href="https://github.com/LiBingyu01" target="_blank" rel="noopener noreferrer"><strong>open-source</strong></a> benchmarks to study how vision-language models use category names and referring expressions to locate and track objects over time.
+        </p>
+        <p class="about-intro">
+          <a class="direction-link" href="#pub-embodied-intelligence">Embodied navigation.</a>
+          I study how drones navigate and act on natural language instructions. My focus is on lightweight policies that use panoramic vision to perceive their surroundings and long-term memory to guide later actions.
+        </p>
+        </div></div><div class="hero-actions" role="group" aria-label="Profiles and contact details">
+<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Google Scholar</a>
+<a href="https://github.com/LiBingyu01" rel="noopener noreferrer" target="_blank">Github</a>
+<a href="https://huggingface.co/kkk2026" rel="noopener noreferrer" target="_blank">Hugging Face</a>
+<a href="mailto:libingyu0205@mail.ustc.edu.cn">Email</a>
 <dl class="profile-accounts">
-  <dt title="微信 / WeChat">
+  <div class="account-pair"><dt title="微信 / WeChat">
     <svg class="wechat-mark" viewBox="0 0 36 28" role="img" aria-label="微信 / WeChat">
       <path fill="#07a653" d="M14 1C6.8 1 1 5.5 1 11.3c0 3.4 2.1 6.5 5.7 8.4L5.5 24l5-2.6c1.2.3 2.4.5 3.5.5 7.2 0 13-4.6 13-10.6S21.2 1 14 1Z"/>
       <g fill="white"><circle cx="9.4" cy="8.2" r="1.35"/><circle cx="18.5" cy="8.2" r="1.35"/></g>
       <path fill="#07a653" stroke="var(--paper)" stroke-width="1.3" d="M24.2 9.5c-5.8 0-10.4 3.7-10.4 8.3s4.6 8.3 10.4 8.3c1.1 0 2.2-.1 3.2-.4l4.3 2-1-3.4c2.4-1.5 3.9-3.9 3.9-6.5 0-4.6-4.6-8.3-10.4-8.3Z"/>
       <g fill="white"><circle cx="20.5" cy="15.2" r="1"/><circle cx="27.6" cy="15.2" r="1"/></g>
     </svg>
-  </dt><dd>L332024666</dd>
-  <dt title="小红书 / Xiaohongshu"><span class="xiaohongshu-mark" lang="zh">小红书</span></dt><dd>9598261748</dd>
+  </dt><dd>L332024666</dd></div>
+  <div class="account-pair"><dt title="小红书 / Xiaohongshu"><span class="xiaohongshu-mark" lang="zh">小红书</span></dt><dd>9598261748</dd></div>
 </dl>
-</div><div class="hero-main"><div class="hero-bio"><p class="about-intro">
-          I am a Ph.D. student at the
-          <a href="https://en.ustc.edu.cn/" rel="noopener noreferrer" target="_blank">University of Science and Technology of China (USTC)</a>,
-          supervised by
-          <a href="https://scholar.google.com/citations?user=ahUibskAAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Prof. Xuelong Li</a>.
-          My research bridges <strong>open-world multimodal perception</strong> and <strong>lightweight embodied policies</strong>.
-          Through new tasks and <a href="https://github.com/LiBingyu01" target="_blank" rel="noopener noreferrer">open-source</a> benchmarks, I study how sensor fusion and open-vocabulary parsing support spatiotemporal grounding for real-time action planning and world modeling.
-        </p>
-        <section class="research-approach">
-        <h2>Multimodal Large Models for Visual Perception</h2>
-        <p class="about-intro">
-          I study visual perception at three levels.
-          At the modality level, I fuse complementary sensor inputs into shared representations (<strong><a href="https://github.com/LiBingyu01/StitchFusion" target="_blank" rel="noopener noreferrer" title="StitchFusion">StitchFusion</a></strong>).
-          At the category level, I adapt vision-language models for open-vocabulary segmentation in remote sensing (<strong><a href="https://github.com/LiBingyu01/RSKT-Seg" target="_blank" rel="noopener noreferrer" title="RSKT-Seg">RSKT-Seg</a></strong>, <strong><a href="https://github.com/LiBingyu01/Pi-Seg" target="_blank" rel="noopener noreferrer" title="Pi-Seg">Pi-Seg</a></strong>) and underwater imagery (<strong><a href="https://github.com/LiBingyu01/Earth2Ocean" target="_blank" rel="noopener noreferrer" title="Earth2Ocean">Earth2Ocean</a></strong>, <strong><a href="https://github.com/LiBingyu01/MARIS" target="_blank" rel="noopener noreferrer" title="MARIS">MARIS</a></strong>).
-          At the spatiotemporal instance level, I study temporal referring segmentation (<strong><a href="https://libingyu01.github.io/MTRefSeg/" target="_blank" rel="noopener noreferrer" title="MTRefSeg">MTRefSeg</a></strong>) and continuous target tracking (<strong><a href="https://libingyu01.github.io/PanoUAV-Track/" target="_blank" rel="noopener noreferrer" title="PanoUAV-Track">PanoUAV-Track</a></strong>) as a foundation for embodied policies.
-        </p>
-        </section>
-        <section class="research-approach">
-        <h2>Lightweight Embodied Policies <span>(VLA, WAM, RSI)</span></h2>
-        <p class="about-intro">
-          Building on spatiotemporal perception, I study closed-loop control and dynamics prediction.
-          At the policy level, I explore online action planning for long-horizon aerial tracking (<strong><a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/" target="_blank" rel="noopener noreferrer" title="360UAV-ETrack">360UAV-ETrack</a></strong>, <strong><a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/#method" target="_blank" rel="noopener noreferrer" title="360UAV-TVLA">360UAV-TVLA</a></strong>).
-          At the generative level, I study few-step video synthesis (<strong><a href="https://rlustc.github.io/Rats/" target="_blank" rel="noopener noreferrer" title="RATS">RATS</a></strong>) for lightweight world modeling.
-        </p>
-        </section></div><div class="hero-actions"><div class="sidebar-links">
-<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Google Scholar</a>
-<a href="https://github.com/LiBingyu01" rel="noopener noreferrer" target="_blank">Github</a>
-<a href="https://huggingface.co/kkk2026" rel="noopener noreferrer" target="_blank">Hugging Face</a>
-</div><a class="email-link" href="mailto:libingyu0205@mail.ustc.edu.cn">Email</a></div></div><figure class="portrait"><img alt="Bingyu Li" class="sidebar-photo" decoding="async" fetchpriority="high" height="560" src="images/optimized/me1.webp" width="545"/><figcaption><p class="sidebar-role">Ph.D. Student, USTC</p></figcaption></figure></section><section class="section-card publications-section" id="publications"><div class="section-top"><div><h2 class="section-heading">Selected Publications </h2><p class="pub-note">[<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Full List</a>] (* Equal contribution)</p></div><div class="publication-search" hidden=""><label for="paper-search">Search publications</label><input autocomplete="off" id="paper-search" placeholder="Title, author, venue…" type="search"/></div></div>
+</div></div></section><section class="section-card publications-section" id="publications"><div class="section-top"><div><h2 class="section-heading">Selected Publications </h2><p class="pub-note">[<a href="https://scholar.google.com/citations?user=6AdA-O4AAAAJ&amp;hl=zh-CN" rel="noopener noreferrer" target="_blank">Full List</a>] (* Equal contribution)</p></div><div class="publication-search" hidden=""><label for="paper-search">Search publications</label><input autocomplete="off" id="paper-search" placeholder="Title, author, venue…" type="search"/></div></div>
 <p aria-live="polite" id="search-status" role="status"></p>
 <div aria-label="Publication research directions" class="publication-tabs" role="tablist">
 <button aria-controls="pub-visual-perception" aria-label="Multimodal Large Models for Visual Perception" aria-selected="true" class="publication-tab" id="pub-tab-perception" role="tab" tabindex="0" type="button">Visual perception</button>
 <button aria-controls="pub-embodied-intelligence" aria-selected="false" class="publication-tab" id="pub-tab-embodied" role="tab" tabindex="-1" type="button">Action generation</button>
 </div>
-<section aria-labelledby="pub-tab-perception" class="publication-group" id="pub-visual-perception" role="tabpanel" tabindex="0"><article class="publication"><div class="pub-image"><img alt="PanoUAV-Track Figure 1: observation settings and projection challenges" data-full="images/panouav-figure1.png" decoding="async" height="492" loading="lazy" src="images/optimized/panouav-figure1.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">arXiv 2026</span><h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild</a></h3><p class="authors"><strong>Bingyu Li</strong>, Lichang Yang, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">arXiv preprint, 2026.</p><p class="pub-links"><a href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/PanoUAV-Track/" rel="noopener noreferrer" target="_blank">Project</a> <a href="https://github.com/LiBingyu01/PanoUAV-Track" rel="noopener noreferrer" target="_blank">Code</a></p></div></article>
+<section aria-labelledby="pub-tab-perception" class="publication-group" id="pub-visual-perception" role="tabpanel" tabindex="0">
+<article class="publication"><div class="pub-image"><img alt="PanoUAV-Track Figure 1: observation settings and projection challenges" data-full="images/panouav-figure1.png" decoding="async" height="492" loading="lazy" src="images/optimized/panouav-figure1.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">arXiv 2026</span><h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">PanoUAV-Track: Full-Spherical UAV Visual Tracking in the Wild</a></h3><p class="authors"><strong>Bingyu Li</strong>, Lichang Yang, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">arXiv preprint, 2026.</p>
+<p class="pub-summary">A target that crosses one edge of a 360° panorama reappears at the other. PanoUAV-Track measures where visual trackers lose targets in drone footage, and PUTrack uses spherical geometry to track them across that boundary.</p>
+<p class="pub-links"><a href="https://arxiv.org/pdf/2611.27383" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/PanoUAV-Track/" rel="noopener noreferrer" target="_blank">Project</a> <a href="https://github.com/LiBingyu01/PanoUAV-Track" rel="noopener noreferrer" target="_blank">Code</a></p></div></article>
 <article class="publication">
 <div class="pub-image"><img alt="MTRefSeg overview of multi-temporal referring segmentation" data-full="images/MTRefSeg.png" decoding="async" height="402" loading="lazy" src="images/optimized/MTRefSeg.webp" width="1200"/></div>
 <div class="pub-body"><span class="pub-venue-label">arXiv 2026</span>
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2606.00987" rel="noopener noreferrer" target="_blank">An Open-Source Benchmark and Baseline for Multi-temporal Referring Segmentation</a></h3>
 <p class="authors"><strong>Bingyu Li*</strong>, Da Zhang*, Tao Huo, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p>
 <p class="venue">arXiv, 2026.</p>
+<p class="pub-summary">Which house is “the newly built house”? MTRefSeg asks a model to compare images of the same scene taken at different times and outline the change described in words.</p>
 <p class="pub-links"><a href="https://arxiv.org/abs/2606.00987" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/MTRefSeg/" rel="noopener noreferrer" target="_blank">Project</a> <a href="https://github.com/LiBingyu01/MTRefSeg" rel="noopener noreferrer" target="_blank">Code</a> <a href="https://huggingface.co/datasets/kkk2026/MTRefSeg-21K" rel="noopener noreferrer" target="_blank">Dataset</a></p>
 </div>
 </article>
@@ -160,6 +161,7 @@
 <p class="venue" style="font-size: 0.9em; font-style: italic;">Formerly titled: Towards Realistic Open-Vocabulary Remote Sensing Segmentation: Benchmark and Baseline</p>
 <p class="authors"><strong>Bingyu Li</strong>, T Huo, H Dong, D Zhang, Z Zhao, J Gao, X Li</p>
 <p class="venue">AAAI Conference on Artificial Intelligence (AAAI), 2027.</p>
+<p class="pub-summary">The same land-cover category can look different across aerial datasets. Pi-Seg varies both image and text features during training, then tests whether the learned correspondence transfers across datasets.</p>
 <p class="pub-links"><a href="https://arxiv.org/html/2604.15652v3" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/Pi-Seg" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
@@ -169,6 +171,7 @@
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2509.12040" rel="noopener noreferrer" target="_blank">Exploring Efficient Open-Vocabulary Segmentation in Remote Sensing</a></h3><span class="badge">AAAI 2026 Oral · Top ~5%</span>
 <p class="authors"><strong>Bingyu Li</strong>, H Dong, D Zhang, Z Zhao, J Gao, X Li</p>
 <p class="venue">AAAI Conference on Artificial Intelligence (AAAI), 2026.</p>
+<p class="pub-summary">An object seen from above can appear at any angle. RSKT-Seg compares image features with category names across multiple orientations to recognize unfamiliar classes in remote sensing imagery.</p>
 <p class="pub-links"><a href="https://arxiv.org/pdf/2509.12040" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/RSKT-Seg" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
@@ -178,6 +181,7 @@
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2510.15398" rel="noopener noreferrer" target="_blank">MARIS: Marine Open-Vocabulary Instance Segmentation</a></h3>
 <p class="authors"><strong>Bingyu Li</strong>, F Wang, D Zhang, Z Zhao, J Gao, X Li</p>
 <p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
+<p class="pub-summary">MARIS tests whether a model can outline individual marine organisms from unfamiliar category names. The model combines shape cues with descriptions of marine categories when colors fade underwater.</p>
 <p class="pub-links"><a href="https://arxiv.org/abs/2510.15398" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/MARIS" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
@@ -187,6 +191,7 @@
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2511.07923" rel="noopener noreferrer" target="_blank">Exploring the Underwater World Segmentation without Extra Training</a></h3>
 <p class="authors"><strong>Bingyu Li</strong>, T Huo, D Zhang, Z Zhao, J Gao, X Li</p>
 <p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
+<p class="pub-summary">Can a vision-language model trained on land recognize categories underwater? Earth2Ocean uses image structure and scene-specific descriptions to segment marine life without additional underwater training.</p>
 <p class="pub-links"><a href="https://arxiv.org/pdf/2511.07923" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/Earth2Ocean" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
@@ -196,6 +201,7 @@
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2603.16129" rel="noopener noreferrer" target="_blank">Boosting Quantitative and Spatial Awareness for Zero-Shot Object Counting</a></h3>
 <p class="authors">D Zhang, <strong>Bingyu Li</strong>, F Wang, Z Zhao, J Gao</p>
 <p class="venue">IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2026.</p>
+<p class="pub-summary">Given only a category name, QICA estimates how many instances appear in an image. It combines prompts about quantity with spatial evidence about where the objects are.</p>
 <p class="pub-links"><a href="https://arxiv.org/abs/2603.16129" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/zhangda1018/QICA" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
@@ -205,6 +211,7 @@
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/pdf/2408.01343" rel="noopener noreferrer" target="_blank">StitchFusion: Weaving Any Visual Modalities to Enhance Multimodal Semantic Segmentation</a></h3><span class="badge">Oral</span>
 <p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
 <p class="venue">ACM International Conference on Multimedia (ACM MM), 2025.</p>
+<p class="pub-summary">StitchFusion connects pretrained visual encoders with small adapters so different sensors can exchange information as they process a scene. The same design supports different combinations of sensor inputs for segmentation.</p>
 <p class="pub-links"><a href="https://arxiv.org/pdf/2408.01343" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/StitchFusion" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
@@ -214,18 +221,23 @@
 <h3 class="paper-heading"><a class="pub-title" href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325004613" rel="noopener noreferrer" target="_blank">U3M: Unbiased Multiscale Modal Fusion Model for Multimodal Semantic Segmentation</a></h3>
 <p class="authors"><strong>Bingyu Li</strong>, D Zhang, Z Zhao, J Gao, X Li</p>
 <p class="venue">Pattern Recognition, 2025.</p>
+<p class="pub-summary">U3M studies how a segmentation model can combine sensors without giving one a fixed priority. It learns to balance their contributions at several scales, from local detail to the wider scene.</p>
 <p class="pub-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320325004613" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://github.com/LiBingyu01/U3M" rel="noopener noreferrer" target="_blank">Code</a></p>
 </div>
 </article>
 
 </section>
-<section aria-labelledby="pub-tab-embodied" class="publication-group" id="pub-embodied-intelligence" role="tabpanel" tabindex="0"><article class="publication"><div class="pub-image"><img alt="360UAV-ETrack benchmark tasks and 360UAV-TVLA framework overview" data-full="images/360uav-overview.webp" decoding="async" height="570" loading="lazy" src="images/optimized/360uav-overview.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">Manuscript</span><h3 class="paper-heading"><a class="pub-title" href="http://arxiv.org/abs/2611.33934" rel="noopener noreferrer" target="_blank">Towards 360° Embodied UAV Tracking Without Turning</a></h3><p class="authors"><strong>Bingyu Li</strong>, Wu Du, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">Project manuscript.</p><p class="pub-links"><a href="http://arxiv.org/abs/2611.33934" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/" rel="noopener noreferrer" target="_blank">Project</a></p></div></article>
+<section aria-labelledby="pub-tab-embodied" class="publication-group" id="pub-embodied-intelligence" role="tabpanel" tabindex="0">
+<article class="publication"><div class="pub-image"><img alt="360UAV-ETrack benchmark tasks and 360UAV-TVLA framework overview" data-full="images/360uav-overview.webp" decoding="async" height="570" loading="lazy" src="images/optimized/360uav-overview.webp" width="960"/></div><div class="pub-body"><span class="pub-venue-label">Manuscript</span><h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2611.33934" rel="noopener noreferrer" target="_blank">Towards 360° Embodied UAV Tracking Without Turning</a></h3><p class="authors"><strong>Bingyu Li</strong>, Wu Du, Zhiyuan Zhao, Junyu Gao, Xuelong Li</p><p class="venue">Project manuscript.</p>
+<p class="pub-summary">Can a drone follow a moving target without turning to face it? 360UAV-ETrack tests this in closed-loop simulation. The <a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/#method">360UAV-TVLA</a> policy combines each new panorama with a compressed history to plan the next movement.</p>
+<p class="pub-links"><a href="https://arxiv.org/abs/2611.33934" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://libingyu01.github.io/360UAV-ETrack_360UAV-TVLA/" rel="noopener noreferrer" target="_blank">Project</a></p></div></article>
 <article class="publication">
 <div class="pub-image"><img alt="RATS" data-full="images/RATS.png" decoding="async" height="560" loading="lazy" src="images/optimized/RATS.webp" width="1000"/></div>
 <div class="pub-body"><span class="pub-venue-label">ACM MM 2026</span>
 <h3 class="paper-heading"><a class="pub-title" href="https://arxiv.org/abs/2604.14910" rel="noopener noreferrer" target="_blank">Reward-Aware Trajectory Shaping for Few-step Visual Generation</a></h3>
 <p class="authors">Rui Li*, <strong>Bingyu Li*</strong>, Yuanzhi Liang, Haibin Huang, Chi Zhang, Xuelong Li</p>
 <p class="venue">ACM International Conference on Multimedia (ACM MM), 2026.</p>
+<p class="pub-summary">RATS studies how to generate video in fewer denoising steps. During training, reward feedback determines when a few-step generator should imitate a slower teacher and when it should rely on its own prediction.</p>
 <p class="pub-links"><a href="https://arxiv.org/abs/2604.14910" rel="noopener noreferrer" target="_blank">Paper</a> <a href="https://rlustc.github.io/Rats/" rel="noopener noreferrer" target="_blank">Project</a></p>
 </div>
 </article>
