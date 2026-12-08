@@ -61,14 +61,14 @@ html:not(.js) .publication-tabs{display:none}
 .profile-accounts dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (min-width: 721px) {
   .hero {
-    grid-template-columns: clamp(190px, 23%, 252px) minmax(0, 1fr);
+    grid-template-columns: clamp(220px, 25%, 270px) minmax(0, 1fr);
     grid-template-areas: "portrait content";
     align-items: start;
-    gap: 10px clamp(32px, 5%, 60px);
+    gap: 10px clamp(32px, 4%, 48px);
     padding: 36px 0 0;
   }
-  .portrait { grid-area: portrait; width: 100%; max-width: 222px; margin: 0; }
-  .portrait .sidebar-photo { width: 100%; height: auto; aspect-ratio: 1 / 1.06; }
+  .portrait { grid-area: portrait; width: 100%; max-width: none; margin: 0; align-self: start; }
+  .portrait .sidebar-photo { width: 100%; height: auto; aspect-ratio: 1 / 1.28; object-position: center 38%; }
   .portrait figcaption { padding-top: 8px; }
   .portrait .sidebar-role { margin: 0; }
   .hero-main { grid-area: content; min-width: 0; }
@@ -86,9 +86,29 @@ html:not(.js) .publication-tabs{display:none}
   .portrait .sidebar-photo { width: 100%; height: auto; aspect-ratio: 5 / 6; }
   .portrait figcaption { display: none; }
   .hero-main { display: block; container-type: normal; min-width: 0; }
-  .research-overview { clear: both; }
+  .research-overview { clear: none; }
   .hero-actions { margin: 14px 0 0; }
   .publications-section { padding-top: 28px; }
+}
+@media (min-width: 721px) and (max-width: 1199px) {
+  .hero {
+    display: block;
+    container-type: inline-size;
+    padding: 28px 0 0;
+  }
+  .portrait {
+    float: left;
+    width: min(27%, 270px);
+    max-width: 270px;
+    margin: 0 28px 12px 0;
+  }
+  .portrait .sidebar-photo { width: 100%; height: auto; aspect-ratio: 1 / 1.18; object-position: center 38%; }
+  .portrait figcaption { padding-top: 8px; }
+  .hero-main, .hero-bio { display: contents; }
+  .hero-bio .about-intro { text-align: start; }
+  .research-overview { clear: none; }
+  .hero-actions { clear: both; margin: 16px 0 0; }
+  .publications-section { padding-top: 32px; }
 }
 .research-overview { margin-top: 16px; }
 @container (max-width: 39rem) {
